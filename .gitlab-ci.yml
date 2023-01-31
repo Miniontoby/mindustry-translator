@@ -1,0 +1,63 @@
+#
+stages: 
+  - build
+  - test
+  - release
+
+maven-build:
+  image: maven:3.8.7-amazoncorretto-11
+  stage: build
+  before_script:
+    - echo MV_JOB_ID=$CI_JOB_ID >> generate_executables_maven.env
+  script:
+    - cd maven_version
+    - mvn compile package -U
+    - cd ../
+  cache:
+    paths:
+      - .m2/repository
+  artifacts:
+    paths:
+      - maven_version/target/*.jar
+    reports:
+      dotenv: generate_executables_maven.env
+  only:
+    - main
+
+maven-test:
+  image: maven:3.8.7-amazoncorretto-11
+  stage: test
+  script:
+    - cd maven_version
+    - mvn verify -U
+    - cd ../
+  cache:
+    paths:
+      - .m2/repository
+  only:
+    - main
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  script:
+    - echo 'Previous Job IDs is printed below'
+    - echo $MV_JOB_ID
+  needs:
+    - job: maven-test
+    - job: maven-build
+      artifacts: true
+  release:
+    name: 'Release $CI_COMMIT_SHORT_SHA'
+    description: 'Created using the release-cli'
+    tag_name: '$CI_COMMIT_SHORT_SHA'
+    assets:
+      links:
+        - name: 'Shaded Jar'
+          url: 'https://edugit.org/Miniontoby/mindustry-translator/-/jobs/${MV_JOB_ID}/artifacts/raw/target/Translator.jar'
+        - name: 'Lib Jar'
+          url: 'https://edugit.org/Miniontoby/mindustry-translator/-/jobs/${MV_JOB_ID}/artifacts/raw/target/Translator-lib.jar'
+        - name: 'Original Jar'
+          url: 'https://edugit.org/Miniontoby/mindustry-translator/-/jobs/${MV_JOB_ID}/artifacts/raw/target/original-Translator.jar'
+  only:
+    - main
