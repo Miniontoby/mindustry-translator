@@ -10,15 +10,13 @@ maven-build:
   before_script:
     - echo MV_JOB_ID=$CI_JOB_ID >> generate_executables_maven.env
   script:
-    - cd maven_version
     - mvn compile package -U
-    - cd ../
   cache:
     paths:
       - .m2/repository
   artifacts:
     paths:
-      - maven_version/target/*.jar
+      - target/*.jar
     reports:
       dotenv: generate_executables_maven.env
   only:
@@ -28,9 +26,7 @@ maven-test:
   image: maven:3.8.7-amazoncorretto-11
   stage: test
   script:
-    - cd maven_version
     - mvn verify -U
-    - cd ../
   cache:
     paths:
       - .m2/repository
