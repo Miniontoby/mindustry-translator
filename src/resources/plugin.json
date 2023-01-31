@@ -1,0 +1,8 @@
+{
+  "name": "${project.name}",
+  "author": "${developedBy}",
+  "repo": "${repo}",
+  "main": "${mainClass}",
+  "description": "${project.description}",
+  "version": "${project.version}"
+}
