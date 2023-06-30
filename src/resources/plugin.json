@@ -4,5 +4,6 @@
   "repo": "${repo}",
   "main": "${mainClass}",
   "description": "${project.description}",
-  "version": "${project.version}"
+  "version": "${project.version}",
+  "minGameVersion": 136
 }

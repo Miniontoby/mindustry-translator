@@ -27,7 +27,7 @@
     <mindustryVersion>v141.1</mindustryVersion> <!-- Version of mindustry libs -->
     <mainClass>${project.groupId}.${project.artifactId}.Main</mainClass> <!-- Main class, loaded by server -->
     <finalName>${project.name}</finalName> <!-- Final jar name-->
-    <repo>https://github.com/SSTentacleSS/MavenMindustryPluginTemplate</repo>
+    <repo>Miniontoby/mindustry-translator</repo>
   </properties>
 
   <dependencies>

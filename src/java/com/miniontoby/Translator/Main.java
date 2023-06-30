@@ -28,6 +28,11 @@ public class Main extends Plugin {
 
     @Override
     public void init() {
+        Events.on(EventType.PlayerChatEvent.class, (event) -> {
+            String tr = translate(event.message);
+            if (tr != "" && tr != event.message) Call.sendMessage("Translated: " + tr);
+        });
+
         Log.info("Translator Plugin Loaded!");
         Log.info(translate("Hallo mensen!"));
     }
@@ -68,7 +73,7 @@ public class Main extends Plugin {
 
                 while ((inputLine = in.readLine()) != null) {
                     apioutput.append(inputLine);
-		}
+                }
                 in.close();
 
                 // print result
