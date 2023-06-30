@@ -24,7 +24,7 @@
     <project.name>${project.artifactId}</project.name> <!-- Plugin name -->
     <project.description>Translate Plugin for Mindustry</project.description> <!-- Plugin description -->
     <developedBy>Miniontoby</developedBy> <!-- Developer/Developers team name -->
-    <mindustryVersion>v141.1</mindustryVersion> <!-- Version of mindustry libs -->
+    <mindustryVersion>v145.1</mindustryVersion> <!-- Version of mindustry libs -->
     <mainClass>${project.groupId}.${project.artifactId}.Main</mainClass> <!-- Main class, loaded by server -->
     <finalName>${project.name}</finalName> <!-- Final jar name-->
     <repo>Miniontoby/mindustry-translator</repo>
